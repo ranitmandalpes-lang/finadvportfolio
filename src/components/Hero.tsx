@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { TrendingUp, Phone, MessageCircle } from 'lucide-react';
+import { TrendingUp, Phone, MessageCircle, GraduationCap, Award, Users } from 'lucide-react';
 
 export default function Hero() {
   const [typedText, setTypedText] = useState('');
@@ -74,20 +74,25 @@ export default function Hero() {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 max-w-4xl mx-auto">
-          <div className="bg-white border border-gray-200 p-6 sm:p-8 rounded-2xl shadow-lg animate-slide-up">
-            <div className="text-3xl sm:text-4xl font-bold text-emerald-600 mb-2">15+</div>
-            <div className="text-gray-600 text-sm sm:text-base">Years Experience</div>
+         <div className="grid grid-cols-3 gap-4 pt-8">
+              <div className="backdrop-blur-xl bg-blue-50/80 rounded-xl p-4 border border-blue-100 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300">
+                <GraduationCap className="w-8 h-8 text-blue-600 mb-2" />
+                <div className="text-sm font-semibold text-gray-900">IIT Graduate</div>
+                <div className="text-xs text-gray-600">Excellence in Analysis</div>
+              </div>
+              <div className="backdrop-blur-xl bg-teal-50/80 rounded-xl p-4 border border-teal-100 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300">
+                <Award className="w-8 h-8 text-teal-600 mb-2" />
+                <div className="text-sm font-semibold text-gray-900">ARN: 328084</div>
+                <div className="text-xs text-gray-600">AMFI Registered</div>
+              </div>
+              <div className="backdrop-blur-xl bg-purple-50/80 rounded-xl p-4 border border-purple-100 shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300">
+                <Users className="w-8 h-8 text-purple-600 mb-2" />
+                <div className="text-sm font-semibold text-gray-900">AssetPlus</div>
+                <div className="text-xs text-gray-600">Partner Platform</div>
+              </div>
+            </div>
           </div>
-          <div className="bg-white border border-gray-200 p-6 sm:p-8 rounded-2xl shadow-lg animate-slide-up" style={{ animationDelay: '0.2s' }}>
-            <div className="text-3xl sm:text-4xl font-bold text-blue-600 mb-2">5000+</div>
-            <div className="text-gray-600 text-sm sm:text-base">Happy Investors</div>
-          </div>
-          <div className="bg-white border border-gray-200 p-6 sm:p-8 rounded-2xl shadow-lg animate-slide-up" style={{ animationDelay: '0.4s' }}>
-            <div className="text-3xl sm:text-4xl font-bold text-emerald-600 mb-2">₹500Cr+</div>
-            <div className="text-gray-600 text-sm sm:text-base">Assets Under Advisory</div>
-          </div>
-        </div>
+     
       </div>
     </section>
   );
