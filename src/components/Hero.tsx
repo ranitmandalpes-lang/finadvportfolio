@@ -40,7 +40,6 @@ export default function Hero() {
       <div className="relative max-w-7xl mx-auto text-center animate-fade-in">
         <div className="mb-8 flex justify-center">
           <div className="bg-gradient-to-br from-blue-600 to-emerald-600 p-6 rounded-2xl shadow-xl inline-block">
-            <TrendingUp className="w-16 h-16 text-white" />
           </div>
         </div>
 
