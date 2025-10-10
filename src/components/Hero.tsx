@@ -39,7 +39,7 @@ export default function Hero() {
 
       <div className="relative max-w-7xl mx-auto text-center animate-fade-in">
         <div className="mb-8 flex justify-center">
-          <div className="bg-gradient-to-br from-blue-600 to-emerald-600 p-6 rounded-2xl shadow-xl inline-block">
+          <div className="bg-white p-6 rounded-2xl inline-block">
           </div>
         </div>
 
