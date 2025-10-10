@@ -6,7 +6,7 @@ export default function Hero() {
   const [textIndex, setTextIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const texts = ['Mutual Fund Partner', 'Investment Advisor', 'Wealth Builder', 'Financial Guide'];
+  const texts = ['Mutual Fund Partner', 'Investment Advisorrrrrrrrr', 'Wealth Builder', 'Financial Guide'];
 
   useEffect(() => {
     const currentText = texts[textIndex];
