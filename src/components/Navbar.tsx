@@ -1,86 +1,89 @@
-import { useState } from 'react';
-import { TrendingUp, Menu, X } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Menu, X, TrendingUp } from 'lucide-react';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
 
-  const navLinks = [
-    { href: '#home', label: 'Home' },
-    { href: '#about', label: 'About' },
-    { href: '#services', label: 'Services' },
-    { href: '#calculators', label: 'Calculators' },
-    { href: '#resources', label: 'Resources' },
-    { href: '#contact', label: 'Contact' }
-  ];
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
 
-  const handleLinkClick = () => {
-    setIsOpen(false);
+      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        setIsVisible(false);
+      } else {
+        setIsVisible(true);
+      }
+
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastScrollY]);
+
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+      setIsOpen(false);
+    }
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-200 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16 sm:h-20">
-          <a href="#home" className="flex items-center gap-2 sm:gap-3">
-            <div className="bg-gradient-to-br from-blue-600 to-emerald-600 p-2 sm:p-2.5 rounded-lg">
-              <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+    <nav
+      className={`fixed w-full z-50 transition-transform duration-300 ${
+        isVisible ? 'translate-y-0' : '-translate-y-full'
+      }`}
+    >
+      <div className="backdrop-blur-xl bg-white/70 border-b border-white/20 shadow-lg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-20">
+            <div className="flex items-center space-x-3 cursor-pointer" onClick={() => scrollToSection('hero')}>
+              <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-teal-400 rounded-xl flex items-center justify-center shadow-lg">
+                <TrendingUp className="w-7 h-7 text-white" />
+              </div>
+              <div className="hidden sm:block">
+                <div className="text-xl font-bold text-gray-900">Bikram Kumar Chanda</div>
+                <div className="text-xs text-gray-600">ARN: 328084</div>
+              </div>
             </div>
-            <div>
-              <div className="font-bold text-gray-900 text-sm sm:text-base">Bikram Kumar Chanda</div>
-              <div className="text-xs text-gray-600 hidden sm:block">Financial Advisor</div>
+
+            <div className="hidden md:flex items-center space-x-1">
+              {['About', 'Services', 'Calculator', 'Contact'].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item.toLowerCase())}
+                  className="px-5 py-2 text-gray-700 hover:text-blue-600 font-medium transition-all duration-300 hover:bg-white/50 rounded-lg"
+                >
+                  {item}
+                </button>
+              ))}
             </div>
-          </a>
 
-          <div className="hidden lg:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-gray-700 hover:text-blue-600 font-medium transition-colors duration-200"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-
-          <div className="hidden lg:block">
-            <a
-              href="#contact"
-              className="bg-gradient-to-r from-blue-600 to-emerald-600 text-white px-6 py-2.5 rounded-full font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105"
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="md:hidden p-2 rounded-lg hover:bg-white/50 transition-all duration-300"
             >
-              Get Started
-            </a>
+              {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
           </div>
-
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden p-2 text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
-          >
-            {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
         </div>
       </div>
 
       {isOpen && (
-        <div className="lg:hidden bg-white border-t border-gray-200">
-          <div className="px-4 py-4 space-y-3">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={handleLinkClick}
-                className="block px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg font-medium transition-colors"
+        <div className="md:hidden backdrop-blur-xl bg-white/90 border-b border-white/20 shadow-lg">
+          <div className="px-4 pt-2 pb-4 space-y-2">
+            {['About', 'Services', 'Calculator', 'Contact'].map((item) => (
+              <button
+                key={item}
+                onClick={() => scrollToSection(item.toLowerCase())}
+                className="block w-full text-left px-4 py-3 text-gray-700 hover:bg-white/70 rounded-lg transition-all duration-300 font-medium"
               >
-                {link.label}
-              </a>
+                {item}
+              </button>
             ))}
-            <a
-              href="#contact"
-              onClick={handleLinkClick}
-              className="block text-center bg-gradient-to-r from-blue-600 to-emerald-600 text-white px-6 py-3 rounded-full font-semibold"
-            >
-              Get Started
-            </a>
           </div>
         </div>
       )}
